@@ -1,0 +1,14 @@
+# KiCad : verrous, sauvegardes automatiques et caches
+*.lck
+*-backups/
+fp-info-cache
+*.kicad_prl
+_autosave-*
+*.bak
+*.bck
+*-bak
+
+# Fichiers de fabrication générés (on les régénère depuis KiCad)
+production/
+gerbers/
+*.zip

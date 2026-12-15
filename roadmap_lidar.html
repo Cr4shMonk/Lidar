@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap LiDAR maison</title>
+<style>
+  :root {
+    --bg: #f7f6f2;
+    --surface: #ffffff;
+    --surface-2: #f0eee8;
+    --text: #1c1d1f;
+    --muted: #5d6166;
+    --border: #e2dfd7;
+    --border-strong: #bdb8ad;
+    --elec: #2563c9;
+    --opt: #cf4510;
+    --opt-soft: rgba(207, 69, 16, 0.13);
+    --pwr: #a86b0c;
+    --ok: #2e7d4f;
+    --ok-bg: #eaf5ee;
+    --warn-bg: #fff4e3;
+    --warn-border: #e9ad55;
+    --danger-bg: #fdeceb;
+    --danger-border: #df6a5f;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121314;
+      --surface: #1b1c1e;
+      --surface-2: #26272a;
+      --text: #e9e7e3;
+      --muted: #a3a6aa;
+      --border: #303236;
+      --border-strong: #55585e;
+      --elec: #78aaff;
+      --opt: #ff8650;
+      --opt-soft: rgba(255, 134, 80, 0.17);
+      --pwr: #e2b154;
+      --ok: #6fcf97;
+      --ok-bg: #16261c;
+      --warn-bg: #2a2214;
+      --warn-border: #8a6420;
+      --danger-bg: #2c1716;
+      --danger-border: #9b3f37;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #121314;
+    --surface: #1b1c1e;
+    --surface-2: #26272a;
+    --text: #e9e7e3;
+    --muted: #a3a6aa;
+    --border: #303236;
+    --border-strong: #55585e;
+    --elec: #78aaff;
+    --opt: #ff8650;
+    --opt-soft: rgba(255, 134, 80, 0.17);
+    --pwr: #e2b154;
+    --ok: #6fcf97;
+    --ok-bg: #16261c;
+    --warn-bg: #2a2214;
+    --warn-border: #8a6420;
+    --danger-bg: #2c1716;
+    --danger-border: #9b3f37;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 -apple-system, "Segoe UI", Roboto, "Noto Sans", Cantarell, "Helvetica Neue", Arial, "DejaVu Sans", system-ui, sans-serif;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 16px 80px; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.01em; }
+  h2 { font-size: 1.45rem; margin: 56px 0 12px; padding-top: 8px; border-top: 1px solid var(--border); }
+  h3 { font-size: 1.15rem; margin: 28px 0 8px; }
+  h4 { font-size: 1rem; margin: 0; }
+  p { margin: 8px 0; }
+  a { color: var(--elec); }
+  .lead { color: var(--muted); font-size: 1.05rem; margin: 0 0 20px; max-width: 70ch; }
+  .muted { color: var(--muted); }
+  code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.9em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+  .chip { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; font-size: 0.9rem; }
+  .chip b { font-variant-numeric: tabular-nums; }
+
+  nav.toc { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin: 24px 0; }
+  nav.toc ol { margin: 6px 0 0; padding-left: 22px; columns: 2 260px; column-gap: 32px; }
+  nav.toc li { margin: 2px 0; break-inside: avoid; }
+
+  figure { margin: 20px 0; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  figure .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  figure svg { display: block; width: 100%; height: auto; }
+  figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 10px; }
+
+  /* SVG */
+  .d text { font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans", Cantarell, Arial, "DejaVu Sans", system-ui, sans-serif; }
+  .blk { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1.4; }
+  .blk-o { fill: var(--surface); stroke: var(--opt); stroke-width: 1.7; }
+  .blk-p { fill: var(--surface); stroke: var(--pwr); stroke-width: 1.5; }
+  .blk-e { fill: var(--surface); stroke: var(--elec); stroke-width: 1.7; }
+  .dash { stroke-dasharray: 5 4; }
+  .t { fill: var(--text); font-size: 14px; font-weight: 600; }
+  .ts { fill: var(--muted); font-size: 11.5px; }
+  .tl { fill: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; }
+  .w { stroke: var(--text); stroke-width: 1.5; fill: none; }
+  .we { stroke: var(--elec); stroke-width: 1.8; fill: none; }
+  .wo { stroke: var(--opt); stroke-width: 2; fill: none; }
+  .wp { stroke: var(--pwr); stroke-width: 1.8; fill: none; }
+  .guide { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 4; fill: none; }
+  .thr { stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 7 5; }
+  .axis { stroke: var(--border-strong); stroke-width: 1; }
+  .cone { fill: var(--opt-soft); }
+  .lens { fill: var(--surface-2); stroke: var(--text); stroke-width: 1.3; }
+  .filt { fill: var(--opt); opacity: 0.5; }
+  .res { fill: var(--surface); stroke: var(--text); stroke-width: 1.4; }
+  .node { fill: var(--text); }
+  .gnd { stroke: var(--text); stroke-width: 1.6; fill: none; }
+  .diode { fill: var(--surface); stroke: var(--opt); stroke-width: 1.8; }
+  .loop { fill: none; stroke: var(--opt); stroke-width: 1.4; stroke-dasharray: 6 5; }
+  .target { stroke: var(--border-strong); stroke-width: 1.2; }
+  .hatch-line { stroke: var(--border-strong); }
+  .mirror { stroke: var(--text); stroke-width: 4; stroke-linecap: round; }
+  .m-e { fill: var(--elec); } .m-o { fill: var(--opt); } .m-p { fill: var(--pwr); }
+  .m-t { fill: var(--text); } .m-m { fill: var(--muted); }
+  .pin { fill: var(--surface); stroke: var(--text); stroke-width: 1.3; }
+
+  /* Cartes composants */
+  .group-h { display: flex; align-items: center; gap: 10px; margin: 28px 0 10px; }
+  .group-h h3 { margin: 0; }
+  .swatch { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+  .sw-e { background: var(--elec); } .sw-o { background: var(--opt); } .sw-p { background: var(--pwr); } .sw-t { background: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+  .card-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .ph { font-size: 0.75rem; color: var(--muted); white-space: nowrap; border: 1px solid var(--border); border-radius: 999px; padding: 0 8px; }
+  .ref { color: var(--muted); font-size: 0.85rem; margin: 2px 0 8px; }
+  .card p { font-size: 0.93rem; }
+  .card .why { color: var(--muted); }
+  .new { font-size: 0.72rem; font-weight: 700; color: var(--pwr); text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* Calendrier */
+  .timeline { list-style: none; padding: 0; margin: 16px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .timeline li { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+  .timeline .n { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--text); color: var(--bg); font-weight: 700; font-size: 0.85rem; }
+  .timeline .tt { display: block; font-weight: 600; margin-top: 6px; }
+  .timeline .dur { display: block; color: var(--muted); font-size: 0.85rem; }
+  .timeline li.par { border-style: dashed; }
+  .timeline li.par .n { background: var(--pwr); }
+
+  /* Phases */
+  .phase { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin: 24px 0; }
+  .phase-h { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+  .phase-h .num { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--text); color: var(--bg); font-weight: 800; font-size: 1.05rem; flex: none; }
+  .phase-h.par .num { background: var(--pwr); }
+  .phase-h h3 { margin: 0; flex: 1 1 260px; }
+  .phase-h .dur { color: var(--muted); font-size: 0.9rem; }
+  .phase figure { background: var(--bg); }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 12px; }
+  .lbl { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 14px 0 4px; }
+  .phase ol, .phase ul { margin: 6px 0; padding-left: 22px; }
+  .phase li { margin: 4px 0; }
+  .callout { border-radius: 10px; padding: 10px 14px; margin: 12px 0; border: 1px solid; font-size: 0.95rem; }
+  .callout.ok { background: var(--ok-bg); border-color: var(--ok); }
+  .callout.warn { background: var(--warn-bg); border-color: var(--warn-border); }
+  .callout.danger { background: var(--danger-bg); border-color: var(--danger-border); }
+  .callout b:first-child { display: block; margin-bottom: 2px; }
+  .formula { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--surface-2); border-radius: 8px; padding: 10px 14px; font-size: 0.88rem; overflow-x: auto; white-space: pre; margin: 10px 0; }
+
+  dl.glo { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; }
+  dl.glo dt { font-weight: 700; }
+  dl.glo dd { margin: 0; color: var(--muted); }
+  @media (max-width: 560px) {
+    h1 { font-size: 1.6rem; }
+    dl.glo { grid-template-columns: 1fr; }
+    dl.glo dd { margin-bottom: 8px; }
+    .phase { padding: 16px 14px; }
+  }
+  footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); padding-top: 16px; }
+</style>
+</head>
+<body>
+
+<!-- Définitions partagées par tous les schémas -->
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <marker id="ae" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="m-e" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="m-o" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="m-p" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="m-t" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="m-m" d="M0,0 L10,5 L0,10 z"/></marker>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line class="hatch-line" x1="0" y1="0" x2="0" y2="8" stroke-width="2"/>
+    </pattern>
+  </defs>
+</svg>
+
+<div class="wrap">
+
+<header>
+  <h1>Roadmap : un LiDAR à temps de vol fait maison</h1>
+  <p class="lead">Comment mesurer une distance en chronométrant un flash laser, à quoi sert chaque composant, et dans quel ordre tout construire. Version du 14 décembre 2026.</p>
+  <div class="chips">
+    <span class="chip">1 ns d'aller-retour = <b>15 cm</b></span>
+    <span class="chip">Résolution du TDC7200 : <b>55 ps ≈ 8 mm</b></span>
+    <span class="chip">Pico seul : <b>8 ns ≈ 1,2 m</b> (trop grossier)</span>
+    <span class="chip">Budget phases 1 à 3 : <b>≈ 320 à 540 €</b></span>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sommaire">
+  <strong>Sommaire</strong>
+  <ol>
+    <li><a href="#principe">Le principe en une image</a></li>
+    <li><a href="#ensemble">Vue d'ensemble du système</a></li>
+    <li><a href="#composants">À quoi sert chaque composant</a></li>
+    <li><a href="#calendrier">Calendrier</a></li>
+    <li><a href="#p0">Phase 0 : préparer</a></li>
+    <li><a href="#p1">Phase 1 : le chronomètre</a></li>
+    <li><a href="#pcb">Piste parallèle : les PCB</a></li>
+    <li><a href="#p2">Phase 2 : l'œil</a></li>
+    <li><a href="#p3">Phase 3 : le flash</a></li>
+    <li><a href="#p4">Phase 4 : première distance</a></li>
+    <li><a href="#p5">Phase 5 : l'optique</a></li>
+    <li><a href="#p6">Phase 6 : le balayage</a></li>
+    <li><a href="#p7">Phase 7 : pour aller plus loin</a></li>
+    <li><a href="#securite">Sécurité</a></li>
+    <li><a href="#glossaire">Glossaire</a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ -->
+<h2 id="principe">1. Le principe en une image</h2>
+<p>Un LiDAR à temps de vol envoie un flash de lumière très court et chronomètre le temps qu'il met à revenir après avoir rebondi sur une cible. La lumière parcourt 30 cm par nanoseconde. Comme elle fait l'aller <em>et</em> le retour, chaque nanoseconde mesurée correspond à <strong>15 cm de distance</strong> :</p>
+<div class="formula">distance = c × Δt / 2        avec c ≈ 3 × 10⁸ m/s
+Δt = 40 ns  →  distance = 3e8 × 40e-9 / 2 = 6 m</div>
+<p>Toute la difficulté est là : pour une précision au centimètre, il faut mesurer des temps à <strong>~70 picosecondes</strong> près. C'est le rôle du TDC7200.</p>
+
+<figure>
+  <div class="scroll">
+  <svg class="d" viewBox="0 0 900 440" style="min-width:680px" role="img" aria-label="Chronogramme d'une mesure : déclenchement, flash laser, retour sur le SiPM, front du comparateur, et intervalle mesuré par le TDC">
+    <!-- étiquettes des lignes -->
+    <text class="t" x="16" y="56">TRIG → START</text><text class="ts" x="16" y="74">Pico, 3,3 V</text>
+    <text class="t" x="16" y="136">Lumière émise</text><text class="ts" x="16" y="154">diode laser</text>
+    <text class="t" x="16" y="226">Signal SiPM</text><text class="ts" x="16" y="244">analogique</text>
+    <text class="t" x="16" y="306">STOP</text><text class="ts" x="16" y="324">sortie comparateur</text>
+
+    <!-- repères verticaux -->
+    <line class="guide" x1="170" y1="36" x2="170" y2="392"/>
+    <line class="guide" x1="484" y1="222" x2="484" y2="392"/>
+
+    <!-- TRIG -->
+    <path class="we" d="M160,70 H170 V40 H226 V70 H870"/>
+    <!-- lumière émise -->
+    <path class="wo" d="M160,150 H197 C206,150 205,100 212,100 C219,100 218,150 227,150 H870"/>
+    <text class="ts" x="224" y="106">flash ≈ 5 ns, 65 W crête</text>
+    <!-- trajet -->
+    <path class="guide" d="M218,158 C300,172 400,186 482,203" marker-end="url(#am)"/>
+    <text class="ts" x="300" y="141">vol aller-retour ≈ 40 ns (cible à 6 m)</text>
+    <!-- signal SiPM -->
+    <line class="thr" x1="170" y1="222" x2="870" y2="222"/>
+    <text class="ts" x="870" y="214" text-anchor="end">seuil du comparateur</text>
+    <path class="we" d="M160,240 H470 C480,240 482,205 492,205 C502,205 506,240 516,240 H870"/>
+    <path class="we" d="M300,240 l3,-8 l4,8 M640,240 l3,-6 l4,6 M760,240 l3,-9 l4,9"/>
+    <text class="ts" x="700" y="258" text-anchor="middle">bruit (reste sous le seuil)</text>
+    <!-- STOP -->
+    <path class="we" d="M160,320 H484 V290 H540 V320 H870"/>
+
+    <!-- axe -->
+    <line class="axis" x1="170" y1="345" x2="870" y2="345"/>
+    <g class="ts" text-anchor="middle">
+      <text x="170" y="360">0</text><text x="310" y="360">20</text><text x="450" y="360">40</text>
+      <text x="590" y="360">60</text><text x="730" y="360">80</text><text x="870" y="360" text-anchor="end">100 ns</text>
+    </g>
+    <!-- Δt -->
+    <line class="w" x1="172" y1="392" x2="482" y2="392" marker-start="url(#at)" marker-end="url(#at)"/>
+    <text class="t" x="327" y="385" text-anchor="middle" style="font-size:13px">Δt ≈ 45 ns, mesuré par le TDC</text>
+    <text class="ts" x="170" y="422">= 40 ns de vol + ≈ 5 ns de retards fixes (driver, câbles, comparateur), retirés par la calibration</text>
+  </svg>
+  </div>
+  <figcaption>Une mesure, vue à l'oscilloscope. Le même front lance le tir laser et démarre le chronomètre (START). Le retour, beaucoup plus faible, franchit le seuil du comparateur, qui arrête le chronomètre (STOP).</figcaption>
+</figure>
+
+<!-- ============================================================ -->
+<h2 id="ensemble">2. Vue d'ensemble du système</h2>
+<p>Le LiDAR se découpe en trois chaînes : l'<strong>émission</strong> (produire le flash), la <strong>réception</strong> (détecter son retour) et la <strong>mesure</strong> (chronométrer l'écart). Le Pico orchestre le tout.</p>
+
+<figure>
+  <div class="scroll">
+  <svg class="d" viewBox="0 0 1000 500" style="min-width:660px" role="img" aria-label="Schéma-bloc du LiDAR : Pico, driver LMG1020, transistor GaN, diode laser, optique, cible, SiPM, comparateur, TDC7200, alimentations">
+    <text class="tl" x="240" y="38">ÉMISSION</text>
+    <text class="tl" x="430" y="220">RÉCEPTION</text>
+    <text class="tl" x="240" y="390">MESURE</text>
+
+    <!-- Pico -->
+    <rect class="blk" x="30" y="190" width="160" height="120" rx="10"/>
+    <text class="t" x="110" y="228" text-anchor="middle">Raspberry Pi Pico</text>
+    <text class="ts" x="110" y="250" text-anchor="middle">chef d'orchestre</text>
+    <text class="ts" x="110" y="270" text-anchor="middle">déclenche les tirs</text>
+    <text class="ts" x="110" y="288" text-anchor="middle">lit le TDC</text>
+
+    <!-- chaîne d'émission -->
+    <path class="we" d="M110,190 V85 H238" marker-end="url(#ae)"/>
+    <text class="ts" x="175" y="77" text-anchor="middle">TRIG</text>
+    <rect class="blk" x="240" y="50" width="150" height="70" rx="10"/>
+    <text class="t" x="315" y="80" text-anchor="middle">LMG1020</text>
+    <text class="ts" x="315" y="100" text-anchor="middle">driver de grille</text>
+    <line class="we" x1="390" y1="85" x2="428" y2="85" marker-end="url(#ae)"/>
+    <text class="ts" x="409" y="77" text-anchor="middle">grille</text>
+    <rect class="blk" x="430" y="50" width="150" height="70" rx="10"/>
+    <text class="t" x="505" y="80" text-anchor="middle">EPC2016C</text>
+    <text class="ts" x="505" y="100" text-anchor="middle">interrupteur GaN</text>
+    <line class="we" x1="580" y1="85" x2="618" y2="85" marker-end="url(#ae)"/>
+    <text class="ts" x="599" y="77" text-anchor="middle">20 A</text>
+    <rect class="blk-o" x="620" y="50" width="150" height="70" rx="10"/>
+    <text class="t" x="695" y="80" text-anchor="middle">SPL S1L90H_3</text>
+    <text class="ts" x="695" y="100" text-anchor="middle">diode laser 905 nm</text>
+    <rect class="blk-p" x="620" y="148" width="150" height="46" rx="8"/>
+    <text class="t" x="695" y="168" text-anchor="middle" style="font-size:12.5px">XL6009 · 10 à 35 V</text>
+    <text class="ts" x="695" y="185" text-anchor="middle">alimente le laser</text>
+    <line class="wp" x1="695" y1="148" x2="695" y2="123" marker-end="url(#ap)"/>
+
+    <!-- optique émission -->
+    <text class="ts" x="815" y="44" text-anchor="middle">collimation</text>
+    <line class="wo" x1="770" y1="85" x2="808" y2="85"/>
+    <ellipse class="lens" cx="815" cy="85" rx="7" ry="30"/>
+    <line class="wo" x1="822" y1="85" x2="922" y2="85" marker-end="url(#ao)"/>
+    <text class="ts" x="872" y="76" text-anchor="middle">aller</text>
+
+    <!-- cible -->
+    <text class="t" x="938" y="30" text-anchor="middle">cible</text>
+    <rect class="target" x="925" y="40" width="26" height="290" fill="url(#hatch)"/>
+
+    <!-- optique réception -->
+    <polygon class="cone" points="925,265 824,237 824,293"/>
+    <line class="wo" x1="925" y1="265" x2="826" y2="265" marker-end="url(#ao)"/>
+    <text class="ts" x="878" y="256" text-anchor="middle">retour</text>
+    <text class="ts" x="815" y="226" text-anchor="middle">collection</text>
+    <ellipse class="lens" cx="815" cy="265" rx="9" ry="30"/>
+    <line class="wo" x1="806" y1="265" x2="791" y2="265"/>
+    <rect class="filt" x="784" y="245" width="7" height="40"/>
+    <text class="ts" x="787" y="312" text-anchor="middle">filtre</text>
+    <line class="wo" x1="784" y1="265" x2="772" y2="265" marker-end="url(#ao)"/>
+
+    <!-- SiPM -->
+    <rect class="blk-o" x="620" y="230" width="150" height="70" rx="10"/>
+    <text class="t" x="695" y="260" text-anchor="middle">SiPM MicroFC</text>
+    <text class="ts" x="695" y="280" text-anchor="middle">photons → courant</text>
+    <rect class="blk-p" x="620" y="330" width="150" height="46" rx="8"/>
+    <text class="t" x="695" y="350" text-anchor="middle" style="font-size:12.5px">XL6009 · ≈ 28 V</text>
+    <text class="ts" x="695" y="367" text-anchor="middle">polarise le SiPM</text>
+    <line class="wp" x1="695" y1="330" x2="695" y2="303" marker-end="url(#ap)"/>
+
+    <!-- comparateur -->
+    <line class="we" x1="620" y1="265" x2="582" y2="265" marker-end="url(#ae)"/>
+    <rect class="blk" x="430" y="230" width="150" height="70" rx="10"/>
+    <text class="t" x="505" y="260" text-anchor="middle">TLV3501</text>
+    <text class="ts" x="505" y="280" text-anchor="middle">comparateur</text>
+
+    <!-- TDC -->
+    <rect class="blk-e" x="240" y="400" width="190" height="80" rx="10"/>
+    <text class="t" x="335" y="434" text-anchor="middle">TDC7200</text>
+    <text class="ts" x="335" y="456" text-anchor="middle">chronomètre · 55 ps</text>
+    <path class="we" d="M505,300 V440 H433" marker-end="url(#ae)"/>
+    <text class="ts" x="470" y="432" text-anchor="middle">STOP</text>
+    <path class="we" d="M190,240 H215 V425 H237" marker-end="url(#ae)"/>
+    <text class="ts" x="209" y="372" text-anchor="end">START</text>
+    <path class="we" d="M237,455 H170 V313" marker-start="url(#ae)" marker-end="url(#ae)"/>
+    <text class="ts" x="204" y="472" text-anchor="middle">SPI + 8 MHz</text>
+
+    <!-- PC -->
+    <rect class="blk" x="30" y="430" width="120" height="56" rx="10"/>
+    <text class="t" x="90" y="454" text-anchor="middle">PC</text>
+    <text class="ts" x="90" y="472" text-anchor="middle">Python, affichage</text>
+    <line class="we" x1="80" y1="313" x2="80" y2="427" marker-start="url(#ae)" marker-end="url(#ae)"/>
+    <text class="ts" x="88" y="374">USB</text>
+
+    <!-- légende -->
+    <g transform="translate(800,412)">
+      <line class="we" x1="0" y1="8" x2="32" y2="8"/><text class="ts" x="40" y="12">signal électrique</text>
+      <line class="wo" x1="0" y1="32" x2="32" y2="32"/><text class="ts" x="40" y="36">lumière 905 nm</text>
+      <line class="wp" x1="0" y1="56" x2="32" y2="56"/><text class="ts" x="40" y="60">alimentation</text>
+    </g>
+  </svg>
+  </div>
+  <figcaption>Le Pico envoie une impulsion (TRIG) qui fait tirer le laser et, en même temps, démarre le TDC (START). La lumière revient sur le SiPM ; le comparateur transforme ce signal faible en un front net qui arrête le TDC (STOP). Le Pico lit le résultat en SPI et l'envoie au PC.</figcaption>
+</figure>
+
+<!-- ============================================================ -->
+<h2 id="composants">3. À quoi sert chaque composant</h2>
+<p>Les composants sont regroupés par chaîne, avec la couleur du schéma ci-dessus. L'étiquette en haut à droite indique la phase où chacun entre en jeu.</p>
+
+<div class="group-h"><span class="swatch sw-e"></span><h3>Mesure du temps</h3></div>
+<div class="cards">
+  <article class="card">
+    <div class="card-h"><h4>Raspberry Pi Pico</h4><span class="ph">phase 1</span></div>
+    <p class="ref">Pico H ou Pico 2 H · Kubii, Gotronic</p>
+    <p><b>Rôle :</b> le chef d'orchestre. Il déclenche chaque tir, fournit l'horloge de 8 MHz au TDC, lit le résultat en SPI et l'envoie au PC par USB.</p>
+    <p class="why"><b>Pourquoi lui :</b> ses blocs PIO génèrent des impulsions précises au cycle près (8 ns). Mais 8 ns, c'est 1,2 m : il ne peut pas chronométrer le vol lui-même.</p>
+  </article>
+  <article class="card">
+    <div class="card-h"><h4>TDC7200</h4><span class="ph">phase 1</span></div>
+    <p class="ref">TI TDC7200PW · Mouser, DigiKey</p>
+    <p><b>Rôle :</b> le chronomètre. Il démarre sur un front START, s'arrête sur un front STOP, et donne l'intervalle avec une résolution de 55 ps (environ 8 mm).</p>
+    <p class="why"><b>Pourquoi lui :</b> il contient un oscillateur très rapide qu'il recalibre en permanence sur l'horloge de 8 MHz. 2 à 3 €, piloté en SPI.</p>
+  </article>
+  <article class="card">
+    <div class="card-h"><h4>Adaptateurs vers DIP</h4><span class="ph">phases 1–2</span></div>
+    <p class="ref">TSSOP-14 et SOT-23-6 vers DIP · AliExpress</p>
+    <p><b>Rôle :</b> de petites cartes qui écartent les pattes des puces minuscules (0,65 mm entre deux pattes) pour pouvoir les brancher sur une breadboard.</p>
+    <p class="why"><b>Pourquoi :</b> tester le TDC et le comparateur avant d'avoir un vrai PCB.</p>
+  </article>
+  <article class="card">
+    <div class="card-h"><h4>Condensateurs de découplage</h4><span class="ph">toutes</span></div>
+    <p class="ref">100 nF et 10 µF céramique</p>
+    <p><b>Rôle :</b> de petits réservoirs d'énergie placés contre chaque puce. Ils fournissent les appels de courant très brefs pour que la tension d'alimentation ne vacille pas.</p>
+    <p class="why"><b>Sans eux :</b> mesures bruitées, puce instable, erreurs SPI.</p>
+  </article>
+  <article class="card">
+    <div class="card-h"><h4>Résistances</h4><span class="ph">toutes</span></div>
+    <p class="ref">Assortiment, dont 50 Ω et 1 kΩ</p>
+    <p><b>Rôle :</b> les 50 Ω « adaptent » les lignes rapides : sans elles, le signal rebondit au bout du câble et crée de faux fronts. Les 1 kΩ servent au filtrage de l'alimentation du SiPM.</p>
+  </article>
+  <article class="card">
+    <div class="card-h"><h4>Flux et tresse à dessouder</h4><span class="ph">phase 1</span></div>
+    <p class="ref">Flux en seringue · tresse cuivre</p>
+    <p><b>Rôle :</b> le flux fait couler l'étain proprement sur les pattes fines du TDC7200 ; la tresse aspire l'excès d'étain quand deux pattes se retrouvent soudées ensemble.</p>
+  </article>
+</div>
+
+<div class="group-h"><span class="swatch sw-o"></span><h3>Réception</h3></div>
+<div class="cards">
+  <article class="card">
+    <div class="card-h"><h4>SiPM MicroFC-30035</h4><span class="ph">phase 2</span></div>
+    <p class="ref">onsemi MICROFC-30035-SMT-TR1 · Mouser, DigiKey</p>
+    <p><b>Rôle :</b> l'œil. Il transforme quelques photons en une impulsion de courant mesurable, grâce à un gain d'environ un million.</p>
+    <p class="why"><b>Pourquoi lui :</b> c'est un photomultiplicateur en silicium : 28 V au lieu de 1000 V, robuste, sensible à 905 nm. Il a une sortie « rapide » dédiée au chronométrage.</p>
+  </article>
+  <article class="card">
+    <div class="card-h"><h4>XL6009 (polarisation)</h4><span class="ph">phase 2</span></div>
+    <p class="ref">Module élévateur réglable · AliExpress</p>
+    <p><b>Rôle :</b> monte le 5 V à environ 27–29 V. Le SiPM ne fonctionne qu'au-dessus de sa tension de claquage (≈ 24,5 V) ; l'écart au-dessus (2 à 5 V) règle son gain.</p>
+    <p class="why"><b>À savoir :</b> son bruit se retrouve dans le signal, d'où le filtre résistance + condensateur juste avant le SiPM.</p>
+  </article>
+  <article class="card">
+    <div class="card-h"><h4>TLV3501</h4><span class="ph">phase 2</span></div>
+    <p class="ref">TI TLV3501AIDBVT · Mouser, DigiKey</p>
+    <p><b>Rôle :</b> le juge d'arrivée. Il compare le signal analogique du SiPM à un seuil et sort un front net de 0 à 3,3 V au moment où le retour arrive. C'est ce front qui arrête le TDC.</p>
+    <p class="why"><b>Pourquoi lui :</b> 4,5 ns de temps de réponse et une sortie CMOS compatible avec le TDC (le LMH7220 envisagé au début sort en LVDS).</p>
+  </article>
+  <article class="card">
+    <div class="card-h"><h4>Potentiomètre 10 kΩ</h4><span class="ph">phase 2</span></div>
+    <p class="ref"><span class="new">à ajouter</span> · multitours de préférence, ≈ 1–2 €</p>
+    <p><b>Rôle :</b> règle le seuil du comparateur : assez haut pour ignorer le bruit, assez bas pour détecter les retours faibles.</p>
+  </article>
+  <article class="card">
+    <div class="card-h"><h4>Ampli RF</h4><span class="ph">phase 2, si besoin</span></div>
+    <p class="ref">Optionnel · à décider à l'oscilloscope</p>
+    <p><b>Rôle :</b> si le signal du SiPM est trop faible (quelques mV) pour que le comparateur réagisse proprement, un petit amplificateur large bande le remonte.</p>
+  </article>
+</div>
+
+<div class="group-h"><span class="swatch sw-p"></span><h3>Émission</h3></div>
+<div class="cards">
+  <article class="card">
+    <div class="card-h"><h4>SPL S1L90H_3</h4><span class="ph">phase 3</span></div>
+    <p class="ref">ams OSRAM · Mouser, DigiKey</p>
+    <p><b>Rôle :</b> le flash. Une diode laser infrarouge (905 nm) qui émet des impulsions de 1 à 50 ns, jusqu'à 65 W crête sous 20 A.</p>
+    <p class="why"><b>Pourquoi elle :</b> conçue pour le LiDAR, en boîtier CMS (peu d'inductance parasite). Sa puissance moyenne est minuscule : c'est la puissance crête qui donne la portée.</p>
+  </article>
+  <article class="card">
+    <div class="card-h"><h4>EPC2016C</h4><span class="ph">phase 3</span></div>
+    <p class="ref">Transistor GaN 100 V · Mouser, DigiKey</p>
+    <p><b>Rôle :</b> l'interrupteur. Quand il se ferme, le condensateur de stockage se vide d'un coup dans le laser : environ 20 A en quelques nanosecondes.</p>
+    <p class="why"><b>Pourquoi du GaN :</b> il commute environ dix fois plus vite qu'un MOSFET silicium de même calibre.</p>
+  </article>
+  <article class="card">
+    <div class="card-h"><h4>LMG1020</h4><span class="ph">phase 3</span></div>
+    <p class="ref">TI LMG1020YFFR · sur le PCB JLCPCB</p>
+    <p><b>Rôle :</b> l'amplificateur d'ordre. Le Pico donne l'ordre de tir (3,3 V, quelques mA) ; le LMG1020 fournit les ~7 A crête qui chargent la grille du transistor GaN en environ 1 ns.</p>
+    <p class="why"><b>Pourquoi lui :</b> conçu par TI précisément pour les drivers laser de LiDAR.</p>
+  </article>
+  <article class="card">
+    <div class="card-h"><h4>Condensateur de stockage</h4><span class="ph">phase 3</span></div>
+    <p class="ref">Céramique, quelques nF, 100 V · sur le PCB</p>
+    <p><b>Rôle :</b> le réservoir. Il se recharge doucement entre deux tirs, puis se vide d'un coup dans le laser. Sa valeur, avec l'inductance de la boucle, fixe la durée du flash.</p>
+  </article>
+  <article class="card">
+    <div class="card-h"><h4>XL6009 (laser) + résistance de charge</h4><span class="ph">phase 3</span></div>
+    <p class="ref">Module élévateur · résistance ≈ 100 Ω à 1 kΩ</p>
+    <p><b>Rôle :</b> fournit 10 à 35 V pour recharger le condensateur. Plus la tension est haute, plus le courant crête et la puissance du flash sont élevés. La résistance limite le courant de recharge.</p>
+  </article>
+</div>
+
+<div class="group-h"><span class="swatch sw-t"></span><h3>Mise en œuvre et sécurité</h3></div>
+<div class="cards">
+  <article class="card">
+    <div class="card-h"><h4>PCB assemblé</h4><span class="ph">phases 2–3</span></div>
+    <p class="ref">JLCPCB · 2 petites cartes</p>
+    <p><b>Rôle :</b> le SiPM et le LMG1020 (0,8 × 1,2 mm) ne se soudent pas à la main. Et à l'échelle de la nanoseconde, chaque millimètre de fil compte : il faut des pistes courtes et un plan de masse.</p>
+  </article>
+  <article class="card">
+    <div class="card-h"><h4>Câbles SMA → BNC</h4><span class="ph">phases 2–3</span></div>
+    <p class="ref">AliExpress, Gotronic</p>
+    <p><b>Rôle :</b> relier les cartes à l'oscilloscope avec une impédance de 50 Ω maîtrisée, pour que les impulsions arrivent sans être déformées.</p>
+  </article>
+  <article class="card">
+    <div class="card-h"><h4>Oscilloscope</h4><span class="ph">toutes</span></div>
+    <p class="ref">Déjà en ta possession</p>
+    <p><b>Rôle :</b> tes yeux à l'échelle de la nanoseconde : forme des impulsions, réglage du seuil, recherche de pannes. Sans lui, on avance à l'aveugle.</p>
+  </article>
+  <article class="card">
+    <div class="card-h"><h4>Lunettes EN 207, 905 nm</h4><span class="ph">dès la phase 3</span></div>
+    <p class="ref">Thorlabs, Laservision, Uvex · jamais AliExpress</p>
+    <p><b>Rôle :</b> protéger tes yeux. Le faisceau est invisible : le réflexe de cligner des yeux ne se déclenche pas.</p>
+  </article>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="calendrier">4. Calendrier</h2>
+<p>À un rythme de week-ends, compter <strong>3 à 5 mois</strong> jusqu'au premier scan 2D. La conception des PCB se fait en parallèle des phases 1 et 2.</p>
+<ol class="timeline">
+  <li><span class="n">0</span><span class="tt">Préparer</span><span class="dur">1 à 3 semaines (livraisons)</span></li>
+  <li><span class="n">1</span><span class="tt">Le chronomètre</span><span class="dur">1 à 2 week-ends</span></li>
+  <li class="par"><span class="n">∥</span><span class="tt">Concevoir les PCB</span><span class="dur">2 à 4 week-ends, en parallèle</span></li>
+  <li><span class="n">2</span><span class="tt">L'œil</span><span class="dur">1 à 2 week-ends</span></li>
+  <li><span class="n">3</span><span class="tt">Le flash</span><span class="dur">2 à 3 week-ends</span></li>
+  <li><span class="n">4</span><span class="tt">Première distance</span><span class="dur">1 à 2 week-ends</span></li>
+  <li><span class="n">5</span><span class="tt">L'optique</span><span class="dur">1 à 2 week-ends</span></li>
+  <li><span class="n">6</span><span class="tt">Le balayage</span><span class="dur">2 à 4 week-ends</span></li>
+  <li><span class="n">7</span><span class="tt">Plus loin</span><span class="dur">sans limite</span></li>
+</ol>
+
+<!-- ============================================================ -->
+<h2 id="phases">5. Les phases en détail</h2>
+
+<!-- Phase 0 -->
+<section class="phase" id="p0">
+  <div class="phase-h"><span class="num">0</span><h3>Préparer, pendant les livraisons</h3><span class="dur">1 à 3 semaines</span></div>
+  <p>Objectif : que tout soit prêt à brancher le jour où les colis arrivent.</p>
+  <div class="lbl">Étapes</div>
+  <ol>
+    <li>Passer les commandes, <strong>AliExpress en premier</strong> (le plus lent). Voir <code>liste_composants_phases_1-3.md</code>.</li>
+    <li>Installer l'environnement du Pico : <strong>MicroPython</strong> (avec Thonny) pour démarrer vite, ou le SDK C si tu préfères. Les deux savent programmer les blocs PIO.</li>
+    <li>Lire la datasheet du TDC7200 : modes de mesure, registres, calibration. C'est le cœur du projet.</li>
+    <li>Installer <strong>KiCad</strong> et commencer à dessiner les schémas des deux cartes (voir la <a href="#pcb">piste parallèle</a>).</li>
+  </ol>
+  <div class="callout ok"><b>C'est réussi quand…</b>le Pico fait clignoter sa LED depuis ton PC, et tu sais expliquer avec tes mots ce que font START, STOP et la calibration du TDC.</div>
+</section>
+
+<!-- Phase 1 -->
+<section class="phase" id="p1">
+  <div class="phase-h"><span class="num">1</span><h3>Le chronomètre : Pico + TDC7200</h3><span class="dur">1 à 2 week-ends</span></div>
+  <p>Objectif : prouver que tu sais mesurer un intervalle de temps à la centaine de picosecondes, sans aucune optique. Le Pico génère lui-même START et STOP avec un écart connu (un nombre entier de cycles de 8 ns).</p>
+  <div class="two">
+    <div>
+      <div class="lbl">Composants utilisés</div>
+      <ul><li>Pico + câble USB</li><li>TDC7200 sur adaptateur</li><li>Condensateurs 100 nF et 10 µF</li><li>Breadboard, fils, oscilloscope</li></ul>
+    </div>
+    <div>
+      <div class="lbl">Ce que tu apprends</div>
+      <ul><li>Souder un boîtier fin (TSSOP)</li><li>Dialoguer en SPI avec une puce</li><li>Générer des impulsions précises avec le PIO</li><li>Calibrer une mesure</li></ul>
+    </div>
+  </div>
+
+  <figure>
+    <div class="scroll">
+    <svg class="d" viewBox="0 0 760 430" style="min-width:600px" role="img" aria-label="Câblage du Pico vers le TDC7200, broche par broche">
+      <rect class="blk" x="40" y="30" width="200" height="390" rx="12"/>
+      <text class="t" x="140" y="60" text-anchor="middle">Raspberry Pi Pico</text>
+      <rect class="blk-e" x="520" y="30" width="200" height="390" rx="12"/>
+      <text class="t" x="620" y="60" text-anchor="middle">TDC7200</text>
+
+      <!-- lignes : y = 95 + 30*i -->
+      <g>
+        <line class="wp" x1="240" y1="95" x2="520" y2="95"/>
+        <line class="w" x1="240" y1="125" x2="520" y2="125"/>
+        <line class="we" x1="240" y1="155" x2="518" y2="155" marker-end="url(#ae)"/>
+        <line class="we" x1="240" y1="185" x2="518" y2="185" marker-end="url(#ae)"/>
+        <line class="we" x1="520" y1="215" x2="242" y2="215" marker-end="url(#ae)"/>
+        <line class="we" x1="240" y1="245" x2="518" y2="245" marker-end="url(#ae)"/>
+        <line class="we" x1="240" y1="275" x2="518" y2="275" marker-end="url(#ae)"/>
+        <line class="we" x1="240" y1="305" x2="518" y2="305" marker-end="url(#ae)"/>
+        <line class="we" x1="520" y1="335" x2="242" y2="335" marker-end="url(#ae)"/>
+        <line class="wo" x1="240" y1="365" x2="518" y2="365" marker-end="url(#ao)"/>
+        <line class="wo" x1="240" y1="395" x2="518" y2="395" marker-end="url(#ao)"/>
+      </g>
+      <!-- broches Pico -->
+      <g class="ts" text-anchor="end" style="fill:var(--text)">
+        <text x="228" y="99">3V3 (OUT)</text><text x="228" y="129">GND</text>
+        <text x="228" y="159">GP18 · SCK</text><text x="228" y="189">GP19 · MOSI</text>
+        <text x="228" y="219">GP16 · MISO</text><text x="228" y="249">GP17 · CS</text>
+        <text x="228" y="279">GP21 · horloge</text><text x="228" y="309">GP20</text>
+        <text x="228" y="339">GP22</text><text x="228" y="369">GP14 · PIO</text>
+        <text x="228" y="399">GP15 · PIO</text>
+      </g>
+      <!-- broches TDC -->
+      <g class="ts" style="fill:var(--text)">
+        <text x="532" y="99">VDD</text><text x="532" y="129">GND</text>
+        <text x="532" y="159">SCLK</text><text x="532" y="189">DIN</text>
+        <text x="532" y="219">DOUT</text><text x="532" y="249">CSB</text>
+        <text x="532" y="279">CLOCK</text><text x="532" y="309">ENABLE</text>
+        <text x="532" y="339">INTB</text><text x="532" y="369">START</text>
+        <text x="532" y="399">STOP</text>
+      </g>
+      <!-- rôles -->
+      <g class="ts" text-anchor="middle">
+        <text x="380" y="89">alimentation 3,3 V (jamais 5 V)</text>
+        <text x="380" y="119">masse commune</text>
+        <text x="380" y="149">SPI · horloge</text>
+        <text x="380" y="179">SPI · ordres vers le TDC</text>
+        <text x="380" y="209">SPI · résultats vers le Pico</text>
+        <text x="380" y="239">SPI · sélection de la puce</text>
+        <text x="380" y="269">horloge de référence 8 MHz</text>
+        <text x="380" y="299">met la puce en marche</text>
+        <text x="380" y="329">« mesure terminée »</text>
+        <text x="380" y="359">test : impulsion START</text>
+        <text x="380" y="389">test : STOP, N cycles plus tard</text>
+      </g>
+    </svg>
+    </div>
+    <figcaption>Câblage de la phase 1. À ajouter au plus près de la puce : un 100 nF et un 10 µF entre VDD et GND, et le condensateur demandé sur la broche VREG (valeur dans la datasheet). La broche TRIGG n'est pas utilisée pour l'instant. Les numéros de GPIO sont une proposition : seuls GP21 (sortie d'horloge) et le bloc SPI0 sont imposés.</figcaption>
+  </figure>
+
+  <div class="lbl">Étapes</div>
+  <ol>
+    <li><strong>Souder le TDC7200</strong> sur son adaptateur : beaucoup de flux, panne fine, puis inspection à la loupe. Aucun pont entre pattes.</li>
+    <li><strong>Câbler</strong> selon le schéma, découplage compris.</li>
+    <li><strong>Sortir l'horloge 8 MHz</strong> sur GP21 et la vérifier à l'oscilloscope.</li>
+    <li><strong>Premier dialogue SPI</strong> : lire un registre de configuration et retrouver sa valeur par défaut. Si elle est bonne, la puce répond.</li>
+    <li><strong>Générateur de test PIO</strong> : un petit programme qui lève GP14 (START), attend N cycles, puis lève GP15 (STOP).</li>
+    <li><strong>Lancer une mesure</strong> en mode 1, lire les registres de résultat et appliquer la formule ci-dessous.</li>
+    <li><strong>Balayer N de 2 à 50</strong>, 1000 mesures par valeur, et tracer le résultat sur le PC.</li>
+  </ol>
+  <div class="formula">calCount = (CALIBRATION2 − CALIBRATION1) / (périodes_de_calibration − 1)
+normLSB  = période_horloge / calCount          (125 ns pour 8 MHz)
+temps    = TIME1 × normLSB</div>
+  <p class="muted">Le TDC mesure le temps en « tics » de son oscillateur interne, dont la vitesse dérive avec la température. La calibration compte combien de tics tiennent dans une période connue de l'horloge 8 MHz, ce qui permet de convertir les tics en secondes.</p>
+
+  <div class="callout ok"><b>C'est réussi quand…</b>la courbe mesure / consigne est une droite de pente 8,00 ns par cycle (6,67 ns sur un Pico 2), avec un écart-type inférieur à 100 ps sur 1000 mesures.</div>
+  <div class="callout warn"><b>Pièges</b>Le TDC7200 accepte au maximum 3,6 V : jamais de 5 V, ni sur l'alimentation, ni sur une entrée. En mode 1, il ne mesure pas en dessous de 12 ns, donc commencer à N = 2 cycles au minimum. Penser à mettre ENABLE à 1 avant tout dialogue.</div>
+</section>
+
+<!-- Piste PCB -->
+<section class="phase" id="pcb">
+  <div class="phase-h par"><span class="num">∥</span><h3>Piste parallèle : concevoir les deux PCB</h3><span class="dur">2 à 4 week-ends, pendant les phases 1 et 2</span></div>
+  <p>Objectif : faire fabriquer et assembler par JLCPCB les deux cartes impossibles à câbler à la main.</p>
+  <div class="two">
+    <div>
+      <div class="lbl">Carte de réception</div>
+      <ul><li>SiPM et son filtre de polarisation (R + C)</li><li>Sortie rapide vers un connecteur SMA</li><li>Comparateur TLV3501 + potentiomètre de seuil</li><li>Connecteur vers le TDC (STOP, 3,3 V, GND)</li></ul>
+    </div>
+    <div>
+      <div class="lbl">Carte d'émission</div>
+      <ul><li>LMG1020 + son découplage 5 V</li><li>Transistor EPC2016C</li><li>Diode laser + condensateur de stockage</li><li>Résistance de charge, entrée haute tension, entrée de déclenchement</li></ul>
+    </div>
+  </div>
+  <div class="lbl">Règles de conception</div>
+  <ul>
+    <li>Un <strong>plan de masse</strong> continu sur toute une couche.</li>
+    <li>La boucle condensateur → laser → transistor doit faire <strong>quelques millimètres</strong> au plus.</li>
+    <li>S'inspirer des notes d'application : onsemi AND9787 pour le SiPM, et la documentation des cartes d'évaluation laser de TI (LMG1020EVM-006) et EPC (EPC9126).</li>
+    <li>Prévoir des points de test pour l'oscilloscope et des trous de fixation.</li>
+  </ul>
+  <div class="callout warn"><b>Raccourci possible</b>La carte d'évaluation onsemi MICROFC-SMA-30035-GEVB (≈ 230 €) remplace la carte de réception côté SiPM : il ne reste qu'à câbler le comparateur.</div>
+</section>
+
+<!-- Phase 2 -->
+<section class="phase" id="p2">
+  <div class="phase-h"><span class="num">2</span><h3>L'œil : SiPM + comparateur</h3><span class="dur">1 à 2 week-ends</span></div>
+  <p>Objectif : voir des photons à l'oscilloscope, puis obtenir un front STOP propre à chaque flash d'une LED.</p>
+
+  <figure>
+    <div class="scroll">
+    <svg class="d" viewBox="0 0 900 260" style="min-width:660px" role="img" aria-label="Schéma de la chaîne de réception : alimentation, filtre, SiPM, ampli optionnel, comparateur et seuil">
+      <rect class="blk-p" x="20" y="40" width="130" height="56" rx="8"/>
+      <text class="t" x="85" y="64" text-anchor="middle">XL6009</text>
+      <text class="ts" x="85" y="82" text-anchor="middle">5 V → ≈ 28 V</text>
+      <line class="wp" x1="150" y1="68" x2="190" y2="68"/>
+      <rect class="res" x="190" y="61" width="44" height="14" rx="2"/>
+      <text class="ts" x="212" y="53" text-anchor="middle">1 kΩ</text>
+      <line class="wp" x1="234" y1="68" x2="360" y2="68"/>
+      <circle class="node" cx="290" cy="68" r="3"/>
+      <line class="w" x1="290" y1="68" x2="290" y2="102"/>
+      <line class="w" style="stroke-width:2.4" x1="276" y1="102" x2="304" y2="102"/>
+      <line class="w" style="stroke-width:2.4" x1="276" y1="110" x2="304" y2="110"/>
+      <line class="w" x1="290" y1="110" x2="290" y2="132"/>
+      <path class="gnd" d="M280,132 H300 M284,137 H296 M288,142 H292"/>
+      <text class="ts" x="308" y="110">100 nF</text>
+      <text class="ts" x="250" y="166" text-anchor="middle">filtre anti-bruit</text>
+
+      <rect class="blk-o" x="360" y="36" width="150" height="130" rx="10"/>
+      <text class="ts" x="368" y="64">cathode</text>
+      <text class="t" x="435" y="100" text-anchor="middle">SiPM</text>
+      <text class="ts" x="435" y="117" text-anchor="middle">MicroFC-30035</text>
+      <text class="ts" x="502" y="136" text-anchor="end">Fout</text>
+      <text class="ts" x="435" y="160" text-anchor="middle">anode</text>
+      <line class="w" x1="435" y1="166" x2="435" y2="176"/>
+      <rect class="res" x="428" y="176" width="14" height="30" rx="2"/>
+      <text class="ts" x="450" y="195">50 Ω</text>
+      <line class="w" x1="435" y1="206" x2="435" y2="220"/>
+      <path class="gnd" d="M425,220 H445 M429,225 H441 M433,230 H437"/>
+
+      <line class="we" x1="510" y1="140" x2="580" y2="140"/>
+      <circle class="node" cx="545" cy="140" r="3"/>
+      <line class="guide" x1="545" y1="140" x2="545" y2="190"/>
+      <text class="ts" x="545" y="206" text-anchor="middle">oscilloscope</text>
+
+      <rect class="blk dash" x="580" y="115" width="100" height="50" rx="8"/>
+      <text class="t" x="630" y="137" text-anchor="middle" style="font-size:12.5px">ampli RF</text>
+      <text class="ts" x="630" y="154" text-anchor="middle">si besoin</text>
+      <path class="we" d="M680,140 H700 V112 H720"/>
+
+      <rect class="blk" x="580" y="200" width="100" height="46" rx="8"/>
+      <text class="t" x="630" y="220" text-anchor="middle" style="font-size:12.5px">seuil</text>
+      <text class="ts" x="630" y="237" text-anchor="middle">potentiomètre</text>
+      <path class="w" d="M680,223 H700 V164 H720"/>
+
+      <polygon class="blk" points="720,92 720,188 800,140"/>
+      <text class="t" x="728" y="117">+</text>
+      <text class="t" x="728" y="169">−</text>
+      <text class="t" x="760" y="212" text-anchor="middle" style="font-size:12.5px">TLV3501</text>
+      <text class="ts" x="760" y="228" text-anchor="middle">alimenté en 3,3 V</text>
+
+      <line class="we" x1="800" y1="140" x2="880" y2="140" marker-end="url(#ae)"/>
+      <text class="ts" x="840" y="130" text-anchor="middle">STOP</text>
+      <text class="ts" x="840" y="158" text-anchor="middle">vers le TDC</text>
+    </svg>
+    </div>
+    <figcaption>La chaîne de réception, simplifiée. Le SiPM, polarisé à environ 28 V à travers un filtre, convertit la lumière en impulsion sur sa sortie rapide (Fout). Le comparateur la compare au seuil fixé par le potentiomètre et produit le front STOP.</figcaption>
+  </figure>
+
+  <div class="lbl">Étapes</div>
+  <ol>
+    <li><strong>Régler le XL6009 à vide</strong>, au multimètre, sur ~27 V, <em>avant</em> d'y brancher le SiPM.</li>
+    <li>Brancher la polarisation, puis la sortie Fout sur l'oscilloscope (entrée 50 Ω si ton oscilloscope en a une, sinon un té BNC et une charge 50 Ω).</li>
+    <li><strong>Dans le noir</strong>, observer de petites impulsions aléatoires : ce sont des « coups d'obscurité », des déclenchements sur un seul photon ou sur l'agitation thermique. Bonne nouvelle : le SiPM fonctionne.</li>
+    <li>Faire varier la polarisation de 26 à 29 V et voir l'amplitude augmenter.</li>
+    <li>Faire clignoter brièvement une LED quelconque avec le Pico et observer le signal correspondant.</li>
+    <li><strong>Régler le seuil</strong> : au-dessus du bruit, sous le signal. Vérifier une sortie propre de 0 à 3,3 V.</li>
+    <li>Brancher la sortie sur STOP du TDC, avec START sur l'impulsion qui commande la LED : première mesure « optique ».</li>
+  </ol>
+  <div class="callout ok"><b>C'est réussi quand…</b>chaque flash de LED donne exactement un front STOP net, et le comparateur reste silencieux dans le noir.</div>
+  <div class="callout warn"><b>Pièges</b>Ne pas dépasser la tension maximale du SiPM indiquée dans sa datasheet. La lumière de la pièce le sature : travailler dans la pénombre. <strong>Alimenter le TLV3501 en 3,3 V</strong>, sinon sa sortie à 5 V détruit l'entrée du TDC.</div>
+</section>
+
+<!-- Phase 3 -->
+<section class="phase" id="p3">
+  <div class="phase-h"><span class="num">3</span><h3>Le flash : driver laser</h3><span class="dur">2 à 3 week-ends</span></div>
+  <div class="callout danger"><b>Lunettes obligatoires à partir d'ici</b>Le faisceau de 905 nm est invisible et monte à 65 W crête. Voir la section <a href="#securite">Sécurité</a> avant la première mise sous tension.</div>
+  <p>Objectif : produire des flashs infrarouges de quelques nanosecondes, propres et réguliers.</p>
+
+  <figure>
+    <div class="scroll">
+    <svg class="d" viewBox="0 0 760 300" style="min-width:600px" role="img" aria-label="Schéma du driver laser à décharge capacitive">
+      <rect class="blk-p" x="20" y="40" width="130" height="56" rx="8"/>
+      <text class="t" x="85" y="64" text-anchor="middle">XL6009</text>
+      <text class="ts" x="85" y="82" text-anchor="middle">10 à 35 V</text>
+      <line class="wp" x1="150" y1="68" x2="200" y2="68"/>
+      <rect class="res" x="200" y="61" width="44" height="14" rx="2"/>
+      <text class="ts" x="222" y="53" text-anchor="middle">R de charge</text>
+      <line class="wp" x1="244" y1="68" x2="600" y2="68"/>
+      <circle class="node" cx="480" cy="68" r="3"/>
+
+      <!-- laser -->
+      <line class="w" x1="480" y1="68" x2="480" y2="98"/>
+      <polygon class="diode" points="466,98 494,98 480,122"/>
+      <line class="wo" style="stroke-width:2.2" x1="466" y1="122" x2="494" y2="122"/>
+      <line class="w" x1="480" y1="122" x2="480" y2="160"/>
+      <line class="wo" x1="460" y1="104" x2="424" y2="96" marker-end="url(#ao)"/>
+      <line class="wo" x1="460" y1="116" x2="424" y2="108" marker-end="url(#ao)"/>
+      <text class="t" x="416" y="99" text-anchor="end" style="font-size:12.5px">SPL S1L90H_3</text>
+      <text class="ts" x="416" y="116" text-anchor="end">flash 905 nm</text>
+
+      <!-- condensateur -->
+      <circle class="node" cx="600" cy="68" r="3"/>
+      <line class="w" x1="600" y1="68" x2="600" y2="112"/>
+      <line class="w" style="stroke-width:2.4" x1="586" y1="112" x2="614" y2="112"/>
+      <line class="w" style="stroke-width:2.4" x1="586" y1="120" x2="614" y2="120"/>
+      <text class="ts" x="578" y="108" text-anchor="end">C stockage</text>
+      <text class="ts" x="578" y="124" text-anchor="end">2 à 10 nF</text>
+      <text class="ts" x="578" y="140" text-anchor="end">100 V</text>
+
+      <!-- transistor -->
+      <rect class="blk" x="445" y="160" width="70" height="56" rx="6"/>
+      <text class="t" x="480" y="185" text-anchor="middle" style="font-size:11.5px">EPC2016C</text>
+      <text class="ts" x="480" y="203" text-anchor="middle">GaN</text>
+
+      <!-- masse -->
+      <path class="w" d="M480,216 V250 H600 V120"/>
+      <line class="w" x1="540" y1="250" x2="540" y2="258"/>
+      <path class="gnd" d="M530,258 H550 M534,263 H546 M538,268 H542"/>
+
+      <!-- commande -->
+      <rect class="blk" x="20" y="163" width="130" height="50" rx="8"/>
+      <text class="t" x="85" y="184" text-anchor="middle">Pico</text>
+      <text class="ts" x="85" y="201" text-anchor="middle">GPIO / PIO</text>
+      <line class="we" x1="150" y1="188" x2="268" y2="188" marker-end="url(#ae)"/>
+      <text class="ts" x="209" y="180" text-anchor="middle">ordre de tir</text>
+      <text class="ts" x="209" y="206" text-anchor="middle">3,3 V, ≥ 8 ns</text>
+      <rect class="blk" x="270" y="163" width="120" height="50" rx="8"/>
+      <text class="t" x="330" y="184" text-anchor="middle">LMG1020</text>
+      <text class="ts" x="330" y="201" text-anchor="middle">alimenté en 5 V</text>
+      <line class="we" x1="390" y1="188" x2="443" y2="188" marker-end="url(#ae)"/>
+      <text class="ts" x="410" y="180" text-anchor="middle">grille</text>
+
+      <!-- boucle critique -->
+      <rect class="loop" x="432" y="52" width="208" height="214" rx="14"/>
+      <text class="ts" x="536" y="288" text-anchor="middle" style="fill:var(--opt)">boucle critique : la plus courte possible</text>
+    </svg>
+    </div>
+    <figcaption>Driver à décharge capacitive. Entre deux tirs, le condensateur se charge lentement à travers la résistance. Au tir, le LMG1020 ferme le transistor GaN : le condensateur se vide dans le laser en quelques nanosecondes. La durée du flash dépend surtout de la valeur du condensateur et de l'inductance de la boucle en pointillés, pas de la durée de l'ordre envoyé par le Pico.</figcaption>
+  </figure>
+
+  <div class="lbl">Étapes</div>
+  <ol>
+    <li><strong>Sans haute tension</strong> : vérifier à l'oscilloscope le signal de grille en sortie du LMG1020 (forme, durée, absence d'oscillations).</li>
+    <li>Mettre la haute tension <strong>au minimum</strong> (5 à 10 V), laser pointé vers une surface mate, à hauteur de table.</li>
+    <li>Observer le flash avec le SiPM placé loin, ou derrière un papier qui atténue fortement la lumière.</li>
+    <li>Monter la tension progressivement, en surveillant la forme du flash.</li>
+    <li>Respecter le rapport cyclique maximal du laser : 0,01 % dans sa datasheet, soit au plus 10 000 tirs par seconde pour des flashs de 10 ns.</li>
+  </ol>
+  <div class="callout ok"><b>C'est réussi quand…</b>tu obtiens un flash de 2 à 10 ns, sans rebonds, identique d'un tir à l'autre.</div>
+  <div class="callout warn"><b>Pièges</b>Une boucle trop longue allonge et déforme le flash. Un excès de courant ou de cadence détruit le laser en un instant : d'où les deux diodes commandées. Le condensateur reste chargé après coupure de l'alimentation : le décharger avant de toucher la carte.</div>
+</section>
+
+<!-- Phase 4 -->
+<section class="phase" id="p4">
+  <div class="phase-h"><span class="num">4</span><h3>Première distance et calibration</h3><span class="dur">1 à 2 week-ends</span></div>
+  <p>Objectif : assembler émission, réception et mesure, et obtenir une distance juste au centimètre près.</p>
+  <div class="lbl">Étapes</div>
+  <ol>
+    <li>Monter l'émetteur et le récepteur côte à côte, pointés vers un mur blanc.</li>
+    <li>Câbler START sur l'ordre de tir du Pico et STOP sur la sortie du comparateur.</li>
+    <li>Mesurer à 1, 2, 3 et 5 m (mètre ruban), et tracer Δt en fonction de la distance. On doit trouver une droite de pente <strong>6,67 ns par mètre</strong>. L'ordonnée à l'origine, ce sont les retards fixes (driver, câbles, comparateur) : on la soustrait ensuite à chaque mesure.</li>
+    <li>Corriger l'<strong>erreur de walk</strong> (schéma ci-dessous) : comparer une cible blanche et une cible noire à la même distance.</li>
+    <li>Moyenner sur plusieurs dizaines de tirs et tracer l'histogramme des mesures.</li>
+  </ol>
+
+  <figure>
+    <div class="scroll">
+    <svg class="d" viewBox="0 0 600 235" style="min-width:480px" role="img" aria-label="Erreur de walk : un retour fort franchit le seuil plus tôt qu'un retour faible arrivé au même instant">
+      <line class="guide" x1="300" y1="36" x2="300" y2="180"/>
+      <path class="we" d="M60,180 H200 C240,180 260,40 300,40 C340,40 360,180 400,180 H560"/>
+      <path class="we" style="opacity:.75;stroke-dasharray:5 3" d="M200,180 C240,180 260,135 300,135 C340,135 360,180 400,180"/>
+      <line class="thr" x1="60" y1="150" x2="560" y2="150"/>
+      <text class="ts" x="560" y="143" text-anchor="end">seuil</text>
+      <text class="ts" x="345" y="44">retour fort (cible proche ou claire)</text>
+      <text class="ts" x="345" y="124">retour faible (cible loin ou sombre)</text>
+      <line class="guide" x1="232" y1="150" x2="232" y2="205"/>
+      <line class="guide" x1="260" y1="150" x2="260" y2="205"/>
+      <line class="w" x1="234" y1="205" x2="258" y2="205" marker-start="url(#at)" marker-end="url(#at)"/>
+      <text class="t" x="246" y="224" text-anchor="middle" style="font-size:12px">erreur de walk</text>
+      <text class="ts" x="306" y="200">vrai instant d'arrivée (le pic)</text>
+    </svg>
+    </div>
+    <figcaption>Les deux retours arrivent au même instant, mais le plus fort franchit le seuil plus tôt : la distance mesurée dépend de la couleur de la cible. On corrige en abaissant le seuil au plus près du bruit, ou en mesurant aussi la durée de l'impulsion au-dessus du seuil (plus elle est longue, plus le retour est fort) pour appliquer une table de correction.</figcaption>
+  </figure>
+  <div class="callout ok"><b>C'est réussi quand…</b>après calibration, l'erreur reste sous 2 à 3 cm jusqu'à 5 m, quelle que soit la couleur de la cible.</div>
+</section>
+
+<!-- Phase 5 -->
+<section class="phase" id="p5">
+  <div class="phase-h"><span class="num">5</span><h3>L'optique : gagner en portée</h3><span class="dur">1 à 2 week-ends</span></div>
+  <p>Objectif : envoyer un faisceau fin et ramasser un maximum de la lumière renvoyée, pour passer de quelques mètres à plusieurs dizaines de mètres.</p>
+  <figure>
+    <div class="scroll">
+    <svg class="d" viewBox="0 0 900 250" style="min-width:640px" role="img" aria-label="Optique biaxiale : lentille de collimation côté laser, grande lentille de collection et filtre côté SiPM">
+      <rect class="blk-o" x="20" y="48" width="110" height="40" rx="8"/>
+      <text class="t" x="75" y="73" text-anchor="middle">laser</text>
+      <line class="wo" x1="130" y1="68" x2="166" y2="68"/>
+      <ellipse class="lens" cx="172" cy="68" rx="6" ry="20"/>
+      <text class="ts" x="172" y="36" text-anchor="middle">lentille de collimation</text>
+      <polygon class="cone" points="178,62 850,56 850,80 178,74"/>
+      <line class="wo" x1="178" y1="68" x2="848" y2="68" marker-end="url(#ao)"/>
+      <text class="ts" x="520" y="48" text-anchor="middle">faisceau fin et parallèle</text>
+
+      <rect class="target" x="850" y="30" width="24" height="200" fill="url(#hatch)"/>
+      <text class="t" x="862" y="22" text-anchor="middle">cible</text>
+
+      <polygon class="cone" points="850,68 212,128 212,212"/>
+      <text class="ts" x="560" y="168" text-anchor="middle">une infime partie de la lumière diffusée revient</text>
+      <ellipse class="lens" cx="210" cy="170" rx="9" ry="44"/>
+      <text class="ts" x="210" y="234" text-anchor="middle">lentille de collection (plus elle est grande, plus de photons)</text>
+      <polygon class="cone" points="201,128 201,212 138,170"/>
+      <rect class="filt" x="150" y="150" width="7" height="40"/>
+      <text class="ts" x="153" y="140" text-anchor="middle">filtre</text>
+      <rect class="blk-o" x="40" y="150" width="96" height="40" rx="8"/>
+      <text class="t" x="88" y="175" text-anchor="middle">SiPM</text>
+    </svg>
+    </div>
+    <figcaption>Montage « biaxial » : émission et réception côte à côte. Simple à régler, mais les deux axes ne se recouvrent qu'à partir d'une certaine distance, d'où une petite zone aveugle tout près de l'appareil. Le filtre ne laisse passer que le 905 nm et coupe la lumière ambiante.</figcaption>
+  </figure>
+  <div class="two">
+    <div>
+      <div class="lbl">À acheter</div>
+      <ul><li>Lentille asphérique courte focale pour collimater le laser</li><li>Lentille de collection, 25 mm de diamètre ou plus</li><li>Filtre passe-bande 905 nm</li><li>Supports imprimés en 3D, ou tubes</li></ul>
+    </div>
+    <div>
+      <div class="lbl">Étapes</div>
+      <ol><li>Collimater : spot le plus petit possible à 10 m. Pour le voir, une carte de détection infrarouge, ou une caméra de téléphone (souvent sensible au proche infrarouge).</li><li>Placer le SiPM au foyer de la lentille de collection.</li><li>Ajouter le filtre, puis mesurer la portée en intérieur, puis dehors.</li></ol>
+    </div>
+  </div>
+  <div class="callout ok"><b>C'est réussi quand…</b>tu mesures plus de 10 à 20 m sur un mur clair, y compris à la lumière du jour.</div>
+</section>
+
+<!-- Phase 6 -->
+<section class="phase" id="p6">
+  <div class="phase-h"><span class="num">6</span><h3>Le balayage : du point à la carte</h3><span class="dur">2 à 4 week-ends</span></div>
+  <p>Objectif : faire tourner le faisceau pour mesurer des centaines de points par tour, et obtenir un plan 2D de la pièce.</p>
+  <figure>
+    <div class="scroll">
+    <svg class="d" viewBox="0 0 640 280" style="min-width:500px" role="img" aria-label="Balayage par miroir tournant à 45 degrés au-dessus du module LiDAR">
+      <rect class="blk" x="280" y="24" width="80" height="40" rx="8"/>
+      <text class="t" x="320" y="49" text-anchor="middle">moteur</text>
+      <rect class="blk-p" x="372" y="30" width="16" height="16" rx="3"/>
+      <text class="ts" x="396" y="43">capteur Hall : repère du 0°</text>
+      <line class="w" style="stroke-width:3" x1="320" y1="64" x2="320" y2="122"/>
+      <path class="guide" d="M274,92 A46,10 0 0 0 366,92" marker-end="url(#am)"/>
+      <line class="mirror" x1="295" y1="155" x2="345" y2="105"/>
+      <text class="ts" x="286" y="168" text-anchor="end">miroir à 45°</text>
+      <line class="wo" x1="314" y1="208" x2="314" y2="138" marker-end="url(#ao)"/>
+      <line class="wo" style="opacity:.6" x1="326" y1="136" x2="326" y2="206" marker-end="url(#ao)"/>
+      <line class="wo" x1="330" y1="124" x2="600" y2="124" marker-end="url(#ao)"/>
+      <line class="wo" style="opacity:.6;stroke-dasharray:6 4" x1="600" y1="138" x2="338" y2="138" marker-end="url(#ao)"/>
+      <text class="ts" x="470" y="114" text-anchor="middle">vers la pièce, et retour</text>
+      <line class="guide" x1="304" y1="128" x2="60" y2="128"/>
+      <text class="ts" x="180" y="118" text-anchor="middle">… puis dans toutes les directions</text>
+      <rect class="blk" x="240" y="210" width="160" height="56" rx="10"/>
+      <text class="t" x="320" y="234" text-anchor="middle">module LiDAR</text>
+      <text class="ts" x="320" y="252" text-anchor="middle">émission + réception</text>
+    </svg>
+    </div>
+    <figcaption>Le module reste fixe et vise vers le haut ; seul le miroir tourne. Pas de collecteur tournant nécessaire. À chaque tir, l'angle du moteur et la distance donnent un point (angle, distance).</figcaption>
+  </figure>
+  <div class="two">
+    <div>
+      <div class="lbl">À acheter</div>
+      <ul><li>Moteur pas à pas NEMA 17 + driver (TMC2209 ou A4988)</li><li>Petit miroir à face avant (ou prisme)</li><li>Capteur à effet Hall + aimant</li><li>Pièces imprimées en 3D</li></ul>
+    </div>
+    <div>
+      <div class="lbl">Étapes</div>
+      <ol><li>Synchroniser les tirs avec la position du moteur.</li><li>Envoyer les couples (angle, distance) au PC.</li><li>Les afficher en polaire en Python, en temps réel.</li><li>Exporter en <code>.ply</code> et ouvrir dans CloudCompare ou Open3D.</li></ol>
+    </div>
+  </div>
+  <div class="callout ok"><b>C'est réussi quand…</b>le plan affiché est reconnaissable : murs, portes, meubles.</div>
+</section>
+
+<!-- Phase 7 -->
+<section class="phase" id="p7">
+  <div class="phase-h"><span class="num">7</span><h3>Pour aller plus loin</h3><span class="dur">au choix</span></div>
+  <ul>
+    <li><strong>Comptage de photons (TCSPC)</strong> : atténuer fortement le retour, répéter des milliers de tirs et construire l'histogramme des temps d'arrivée. Le pic donne la distance, même avec très peu de lumière. Le SiPM s'y prête très bien.</li>
+    <li><strong>TDC sur FPGA</strong> (Tang Nano 9K, iCEBreaker) : fabriquer son propre chronomètre de 20 à 50 ps avec une chaîne de retenue, et piloter tout le LiDAR depuis le FPGA.</li>
+    <li><strong>ROS 2 et SLAM</strong> : publier les scans au format <code>LaserScan</code> et cartographier une pièce en se déplaçant (Hector SLAM, Cartographer, listés dans awesome-lidar).</li>
+    <li><strong>3D</strong> : ajouter un second axe d'inclinaison pour obtenir un nuage de points complet.</li>
+  </ul>
+</section>
+
+<!-- ============================================================ -->
+<h2 id="securite">6. Sécurité</h2>
+<div class="callout danger">
+  <b>Laser</b>
+  <ul style="margin:4px 0;padding-left:20px">
+    <li>Le 905 nm est <strong>invisible</strong> : l'œil ne cligne pas et la rétine peut être brûlée sans aucune sensation.</li>
+    <li>Porter des lunettes certifiées <strong>EN 207</strong> dont le marquage couvre 905 nm, achetées chez un fournisseur reconnu.</li>
+    <li>Faisceau toujours sous la hauteur des yeux, jamais vers une fenêtre ou l'extérieur. Retirer montres, bagues et objets brillants qui pourraient le réfléchir.</li>
+    <li>Commencer à faible tension et faible cadence ; ne jamais regarder dans la lentille, même laser éteint (le condensateur peut encore être chargé).</li>
+  </ul>
+</div>
+<div class="callout warn">
+  <b>Électricité</b>
+  <ul style="margin:4px 0;padding-left:20px">
+    <li>Les 28 à 35 V utilisés ici sont sans danger pour toi, mais destructeurs pour les puces en 3,3 V : vérifier chaque tension au multimètre avant de brancher.</li>
+    <li>Décharger le condensateur de stockage avant de manipuler la carte d'émission.</li>
+  </ul>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="glossaire">7. Glossaire</h2>
+<dl class="glo">
+  <dt>Temps de vol (ToF)</dt><dd>Mesurer une distance à partir du temps d'aller-retour de la lumière.</dd>
+  <dt>TDC</dt><dd>Time-to-Digital Converter : puce qui mesure l'intervalle entre deux fronts électriques et le donne sous forme de nombre.</dd>
+  <dt>SiPM</dt><dd>Silicon PhotoMultiplier : détecteur en silicium composé de milliers de micro-cellules, chacune capable de détecter un seul photon.</dd>
+  <dt>Tension de claquage</dt><dd>Tension au-delà de laquelle le SiPM devient sensible au photon unique. On travaille quelques volts au-dessus.</dd>
+  <dt>Comparateur</dt><dd>Circuit qui sort 1 quand son entrée + dépasse son entrée −, et 0 sinon. Il transforme un signal analogique en front logique.</dd>
+  <dt>GaN</dt><dd>Nitrure de gallium : matériau des transistors qui commutent beaucoup plus vite que le silicium.</dd>
+  <dt>Driver de grille</dt><dd>Amplificateur qui fournit le fort courant nécessaire pour ouvrir ou fermer un transistor de puissance très vite.</dd>
+  <dt>Erreur de walk</dt><dd>Décalage de la mesure qui dépend de l'amplitude du signal reçu, parce qu'un signal fort franchit le seuil plus tôt.</dd>
+  <dt>SPI</dt><dd>Bus série à 4 fils (horloge, données dans chaque sens, sélection) pour dialoguer avec une puce.</dd>
+  <dt>PIO</dt><dd>Blocs programmables du Pico qui manipulent des broches au cycle d'horloge près, indépendamment du processeur.</dd>
+  <dt>CMOS / LVDS</dt><dd>Deux façons de représenter un signal logique : CMOS = tension simple (0 / 3,3 V) ; LVDS = paire différentielle de faible amplitude. Le TDC7200 attend du CMOS.</dd>
+  <dt>EN 207</dt><dd>Norme européenne des protections oculaires contre les rayonnements laser.</dd>
+  <dt>TCSPC</dt><dd>Time-Correlated Single Photon Counting : chronométrage de photons uniques répété des milliers de fois pour construire un histogramme.</dd>
+</dl>
+
+<footer>
+  Les références, prix et stocks sont détaillés dans <code>liste_composants_phases_1-3.md</code> ; ils datent de décembre 2026 et sont à revérifier au moment de commander. Les valeurs de composants passifs (condensateur de stockage, résistance de charge) sont des ordres de grandeur, à affiner lors de la conception du PCB.
+</footer>
+
+</div>
+</body>
+</html>
