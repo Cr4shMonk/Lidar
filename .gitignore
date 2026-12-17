@@ -12,3 +12,6 @@ _autosave-*
 production/
 gerbers/
 *.zip
+
+# Historique local de KiCad 10 (un dépôt git interne, par projet)
+.history/
